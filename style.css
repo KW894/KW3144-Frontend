@@ -1,0 +1,116 @@
+/*  page styling */
+body {
+    background-color: #F7F5EC;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* header */
+.header {
+    background-color: white;
+    padding: 20px 0;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 100px;
+    height: 100px;
+    object-fit:contain;
+}
+
+.logo h1 {
+    color: var(--dark-green);
+    font-size:28;
+    font-weight: bold;
+    margin: 0;
+}
+
+/*search bar and cart*/
+.header-features {
+    display:flex;
+    align-items:center;
+    gap: 15px;
+}
+
+.search{
+    display: flex;
+    align-items: center;
+    
+}
+.search input {
+    width: 200px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+}
+
+.search button {
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-left: none;
+    background-color: #24583C;
+    color: white;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+.cart-button{
+    background-color: #24583C;
+    color: white;
+    border: none;
+    padding: 10px 13px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.cart-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.cart-count {
+    font-size: 12px;
+    margin-left: 5px;
+}
+/* nav bar */
+.navbar {
+    background-color: #24583C;
+}
+
+.navbar .nav-link {
+    color: white;
+    font-weight: bold;
+}
+
+.navbar .nav-link:hover {
+    color: #E4A34A;
+}
+
+/* Welcome section */
+.welcome-section {
+    background-color: #E8F0E9;
+    color: #24583C;
+}
+
+/* Main sections */
+section {
+    margin-bottom: 20px;
+}
+
+/* Footer */
+footer {
+    background-color: #24583C;
+    color: white;
+}
