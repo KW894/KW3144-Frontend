@@ -45,32 +45,44 @@
 <nav class="navbar navbar-expand">
 <div class="container justify-content-center">
 
-    <a class="nav-link mx-3" href="index.html">Home</a>
-        <a class="nav-link mx-3" href="#about-us">About Us</a>
-        <a class="nav-link mx-3"href="#lessons">Our Lessons</a>
-        <a class="nav-link mx-3"href="#opening-times">Opening Times</a>
-        <a class="nav-link mx-3" href="#contact">Contact</a>
+    <a class="nav-link mx-3" href="index.html" 
+    v-on:click.prevent="showSection('')">Home</a>
+        <a class="nav-link mx-3" href="#about-us"
+         v-on:click.prevent="showSection('about-us')">About Us</a>
+        <a class="nav-link mx-3"href="#lessons"
+        v-on:click.prevent="showSection('lessons')">Our Lessons</a>
+        <a class="nav-link mx-3"href="#opening-times"
+        v-on:click.prevent="showSection('times')">Opening Times</a>
+        <a class="nav-link mx-3" href="#contact"
+        v-on:click.prevent="showSection('contact')">Contact</a>
 </div>
 </nav>
-<section class="main-menu">
+<section v-if="activeSection === ''" class="main-menu">
 
-<button class="menu-button about-button"> About Us </button>
+<button v-on:click= "showSection('about-us')" class="menu-button about-button"> About Us </button>
 
-<button class="menu-button lessons-button"> Our Lessons </button>
+<button v-on:click= "showSection('lessons')" class="menu-button lessons-button"> Our Lessons </button>
 
-<button class="menu-button  times-button"> Opening Times </button>
+<button  v-on:click= "showSection('times')" class="menu-button  times-button"> Opening Times </button>
 
-<button class="menu-button contact-button"> Contact </button>
-
+<button  v-on:click= "showSection('contact')" class="menu-button contact-button"> Contact </button>
+<p> selected section: {{ activeSection }}</p>
 </section>
 
-<section id="about-us" class="about-section">
+<section v-if="activeSection === 'about-us'"
+id= "about-us" 
+class="about-section">
+
     <h2>About Us</h2>
 <p>
     Welcome to the 4'O Clock Club! This is a place where students can come together after school to engage in fun activities, learn new skills, and make new friends. 
     Our club offers a variety of programs including arts and crafts, sports, music, and educational workshops.</p>
 </section>
-<section id="lessons" class="lessons-section">
+
+<section v-if="activeSection === 'lessons'"
+ id= "lessons" 
+ class="lessons-section">
+
     <h2>Our Lessons</h2>
 
 <!-- sort-controls-->
@@ -109,12 +121,17 @@
     </div>
 </section>
 
-<section id="opening-times" class="times-section">
+<section v-if="activeSection === 'times'"
+id="opening-times"
+ class="times-section">
+
     <h2>Opening Times</h2>
     <p>We are open Monday to Friday from 4:00 PM to 6:00 PM.</p>
 </section>
 
-    <section id="contact" class="contact-section">
+    <section v-if="activeSection === 'contact'"
+    id="contact" 
+    class="contact-section">
         <h2>Contact</h2>
         <p>If you have any questions or would like more information about the 4'O Clock Club, please feel free to contact us:</p>
         <p>Email: info@4oclockclub.com</p>
