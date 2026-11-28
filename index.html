@@ -14,19 +14,19 @@
  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
-
+<div id="app">
 <header class ="header">
     <div class="container header-container">
 
         <div class="logo">
             <img src="images/4o'clock.jpeg" alt="4'O Clock Club Logo">
-            <h1 >4'O Clock Club</h1>
+            <h1 >{{ sitename }}</h1>
         </div>
         <!-- search and cart-->
          <div class="header-features">
 
             <div class="search">
-                <input type="text" placeholder="Search...">
+                <input type="text" id="search" placeholder="Search...">
                 <button>
                     <i class="fas fa-search"></i>
                 </button>
@@ -47,9 +47,8 @@
 
     <a class="nav-link mx-3" href="index.html">Home</a>
         <a class="nav-link mx-3" href="#about-us">About Us</a>
-        <a class="nav-link mx-3"href="#Lessons">Our Lessons</a>
+        <a class="nav-link mx-3"href="#lessons">Our Lessons</a>
         <a class="nav-link mx-3"href="#opening-times">Opening Times</a>
-        <a class="nav-link mx-3" href="#register">Register</a>
         <a class="nav-link mx-3" href="#contact">Contact</a>
 </div>
 </nav>
@@ -71,39 +70,91 @@
     Welcome to the 4'O Clock Club! This is a place where students can come together after school to engage in fun activities, learn new skills, and make new friends. 
     Our club offers a variety of programs including arts and crafts, sports, music, and educational workshops.</p>
 </section>
-<section id="Lessons" class="lessons-section">
+<section id="lessons" class="lessons-section">
     <h2>Our Lessons</h2>
-    <ul>
-        <li>Arts and Crafts</li>
-        <li>Sports and Games</li>
-        <li>Music and Dance</li>
-        <li>Educational Workshops</li>
-    </ul>
+
+<!-- sort-controls-->
+<div class="sort-controls">
+<label for="sort-by">Sort by:</label>
+<select id="sort-by">
+    <option value="subject">Subject</option>
+    <option value="location">Location</option>
+    <option value="time">Time</option>
+    <option value="price">Price</option>
+    <option value="availability">Availability</option>
+</select>
+
+<label for="sort-order">Sort order:</label>
+<select id="sort-order">
+    <option value="asc">Ascending</option>
+    <option value="desc">Descending</option>
+</select>
+</div>
+<!--lesson cards-->
+    <div class="lessons-container">
+
+    <div class="lesson-cards">
+
+        <img v-bind:src="lesson.image" v-bind:alt="lesson.alt">
+        <h3> {{ lesson.subject }}</h3>
+
+        <p>Location: {{ lesson.location }}</p> <p>Time: {{ lesson.time }}</p>
+        <p>Price: £{{ lesson.price }}</p>
+        <p>Available spaces: {{ lesson.availability }}</p>
+
+        <button class="add-cart-button">Add to Cart</button>
+
+    </div>
+
+    </div>
 </section>
-<section id="register" class="register-section">
-    <h2>Register</h2>
-    <p>To register for the 4'O Clock Club, please fill out the registration form below:</p>
-    <form>
-        <label for="name">Parent/Guardian Name:</label><br>
-        <input type="text" id="name" name="name"><br><br>
-        <label for="childName">Child's Name:</label><br>
-        <input type="text" id="childName" name="childName"><br><br>
-        <label for="age">Child's Age:</label><br>
-        <input type="number" id="age" name="age"><br><br>
-        <label for="email">Email:</label><br>
-        <input type="email" id="email" name="email"><br><br>
-        <input type="submit" value="Submit">
-    </form>
-</section>
+
 <section id="opening-times" class="times-section">
     <h2>Opening Times</h2>
     <p>We are open Monday to Friday from 4:00 PM to 6:00 PM.</p>
 </section>
+
     <section id="contact" class="contact-section">
         <h2>Contact</h2>
         <p>If you have any questions or would like more information about the 4'O Clock Club, please feel free to contact us:</p>
         <p>Email: info@4oclockclub.com</p>
         <p>Phone: (123) 456-7890</p>
     </section>
+
+    <!--shopping cart-->
+    <section id="shopping-cart" class="cart-section">
+        <h2>Shopping Cart</h2>
+        <div class="cart-items">
+        <h3>Art and Crafts</h3>
+        <p>Location: Hendon Library</p>
+        <p>Price: £15</p>
+        </div>
+        <button class="remove-button">Remove</button>
+        <p class="cart-total">Total: £0</p>
+
+        
+        <!--checkout form-->
+        <div class="checkout">
+
+            <h2>Checkout</h2>
+        
+        <form class="checkout-form">
+            <label for="customer-name">Name:</label>
+            <input type="text" id="customer-name"
+            placeholder="Enter your name">
+
+         <label for="phone">Phone Number:</label> 
+            <input type="tel" id="phone"
+            placeholder="Enter your phone number">
+
+            <button type="submit" class="checkout-button" disabled>
+                Checkout
+            </button>      
+        </form>
+         </div>
+        </section>
+   </div> 
+<script src="app.js"></script>
+ 
 </body>
 </html>
