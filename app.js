@@ -37,14 +37,46 @@ const myApp = createApp({
     toggleCart() {
         this.displayCart = !this.displayCart
         this.activeSection = "lessons"
-    }
+    },
+    
+    cartItemCount(id) {
+        let count = 0
+
+        for (let i = 0; i < this.cart.length; i++ ) {
+            if (this.cart[i] === id) {
+                count = count + 1 
+            }
+        }
+        return count 
+    },
+
+    removeFromCart(lesson) {
+            let index = this.cart.indexOf(lesson.id)
+            if(index !== -1) {
+                this.cart.splice(index, 1)
+                lesson.availability = lesson.availability + 1
+            }
+        }
+
 },
     computed:{
 
         numberOfItems() {
             return this.cart.length
+        },
+
+        totalPrice() {
+            let total = 0
+            for(let i = 0; i < this.lessons.length; i ++) {
+                let lesson = this.lessons[i]
+                total= total + (lesson.price * this.cartItemCount(lesson.id))
+            }
+
+            return total
         }
     }
+
+   
 
  
 })

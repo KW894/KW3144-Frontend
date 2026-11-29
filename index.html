@@ -148,15 +148,22 @@ id="opening-times"
     <!--shopping cart-->
     <section v-else id="shopping-cart" class="cart-section">
         <h2>Shopping Cart</h2>
-        <div class="cart-items">
-        <h3>Art and Crafts</h3>
-        <p>Location: Hendon Library</p>
-        <p>Price: £15</p>
-        </div>
-        <button class="remove-button">Remove</button>
-        <p class="cart-total">Total: £0</p>
+        <div class="cart-items" v-for="lesson in lessons">
 
+            <div v-if="cartItemCount(lesson.id) > 0">
+
+        <h3>{{ lesson.subject }}</h3>
+        <p>{{ lesson.location }}</p>
+        <p>Price: £{{ lesson.price }}</p>
+        <p>Quantity: {{ cartItemCount(lesson.id) }}</p>
         
+        <button v-on:click="removeFromCart(lesson)"
+        class="remove-button">Remove</button>
+        </div>
+        
+</div>
+        <p class="cart-total">Total: £{{ totalPrice }}</p>
+
         <!--checkout form-->
         <div class="checkout">
 
