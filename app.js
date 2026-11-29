@@ -11,16 +11,8 @@ const myApp = createApp({
 
             displayCart: false,
 
-            lesson:{
-                subject: "Art and Crafts",
-                location: "Hendon Libary",
-                time: "4:00 PM - 6:00 PM",
-                price: 15,
-                availability: 5,
-                image: "images/art-picture.jpg",
-                alt: "Arts and crafts",
-                id: 1001
-            },
+            lessons: lessonsArray,
+
             cart:[]
      
      }
@@ -32,9 +24,14 @@ const myApp = createApp({
         this.displayCart = false
     },
  
-    addToCart() {
-        this.cart.push(this.lesson.id)
-        this.lesson.availability = this.lesson.availability - 1
+    addToCart(lesson) {
+        this.cart.push(lesson.id)
+        lesson.availability = lesson.availability - 1
+    },
+    
+    canAddToCart(lesson) {
+        return lesson.availability > 0
+
     },
 
     toggleCart() {
@@ -43,9 +40,6 @@ const myApp = createApp({
     }
 },
     computed:{
-        canOrder() {
-            return this.lesson.availability > 0
-        },
 
         numberOfItems() {
             return this.cart.length

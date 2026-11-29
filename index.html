@@ -108,7 +108,7 @@ class="about-section">
 <!--lesson cards-->
     <div class="lessons-container">
 
-    <div class="lesson-cards">
+    <div class="lesson-cards" v-for="lesson in lessons">
 
         <img v-bind:src="lesson.image" v-bind:alt="lesson.alt">
         <h3> {{ lesson.subject }}</h3>
@@ -117,10 +117,11 @@ class="about-section">
         <p>Price: £{{ lesson.price }}</p>
         <p>Available spaces: {{ lesson.availability }}</p>
 
-        <button v-on:click="addToCart()"
-        v-bind:disabled="!canOrder"
-        class="add-cart-button">Add to Cart</button>
-
+        <button v-on:click="addToCart(lesson)"
+        class="add-cart-button"
+        v-bind:disabled="!canAddToCart(lesson)"
+        >Add to Cart</button>
+    
     </div>
 
     </div>
@@ -177,6 +178,7 @@ id="opening-times"
          </div>
         </section>
    </div> 
+<script src="lessons.js"></script>
 <script src="app.js"></script>
  
 </body>
