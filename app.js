@@ -18,6 +18,11 @@ const myApp = createApp({
             sortBy: "subject",
             sortOrder: "asc",
 
+            customer: {
+                name: "",
+                phone: ""
+            }
+
      
      }
 
@@ -60,6 +65,13 @@ const myApp = createApp({
                 this.cart.splice(index, 1)
                 lesson.availability = lesson.availability + 1
             }
+        },
+
+        submitOrder() {
+            alert("Your lessons have been confirmed!")
+            this.cart = []
+            this.customer.name = ""
+            this.customer.phone = ""
         }
 
 },
@@ -96,7 +108,13 @@ const myApp = createApp({
         }
 
             return this.lessons.slice().sort(compare)
-    }
+    },
+
+        canCheckout() {
+            return /^[a-zA-Z]+$/ .test (this.customer.name)
+             && /^[0-9]+$/ .test (this.customer.phone)
+             && this.cart.length > 0
+        }
         }
     
 

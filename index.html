@@ -169,19 +169,26 @@ id="opening-times"
 
             <h2>Checkout</h2>
         
-        <form class="checkout-form">
+        <form class="checkout-form" 
+        v-on:submit.prevent="submitOrder()">
+
+
             <label for="customer-name">Name:</label>
             <input type="text" id="customer-name"
-            placeholder="Enter your name">
+            placeholder="Enter your name"
+            v-model="customer.name">
 
          <label for="phone">Phone Number:</label> 
             <input type="tel" id="phone"
-            placeholder="Enter your phone number">
+            placeholder="Enter your phone number"
+            v-model="customer.phone">
 
-            <button type="submit" class="checkout-button" disabled>
-                Checkout
+            <button type="submit" class="checkout-button" 
+            v-bind:disabled="!canCheckout">Checkout
             </button>      
         </form>
+        <p>Test: {{ customer.name }}</p>
+        <p>Test: {{ customer.phone }}</p>
          </div>
         </section>
    </div> 
