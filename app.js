@@ -13,7 +13,11 @@ const myApp = createApp({
 
             lessons: lessonsArray,
 
-            cart:[]
+            cart:[],
+
+            sortBy: "subject",
+            sortOrder: "asc",
+
      
      }
 
@@ -73,8 +77,28 @@ const myApp = createApp({
             }
 
             return total
+        },
+
+        sortedLessons() {
+            let sortBy = this.sortBy
+            let sortOrder = this.sortOrder
+
+            function compare(a,b) {
+            if (sortOrder === "asc") {
+                if(a[sortBy] > b[sortBy]) return 1
+                if(a[sortBy] < b[sortBy]) return -1
+            } else {
+                if(a[sortBy] > b[sortBy]) return -1
+                if(a[sortBy] < b[sortBy]) return 1
+            }
+
+                return 0
         }
+
+            return this.lessons.slice().sort(compare)
     }
+        }
+    
 
    
 
