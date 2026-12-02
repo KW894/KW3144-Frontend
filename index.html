@@ -25,12 +25,14 @@
         <!-- search and cart-->
          <div class="header-features">
 
-            <div class="search">
-                <input type="text" id="search" placeholder="Search...">
-                <button>
+            <form class="search" v-on:submit.prevent="showSection('lessons')">
+                <input type="text" id="search" placeholder="Search..."
+                v-model="search">
+                
+                <button type="submit">
                     <i class="fas fa-search"></i>
                 </button>
-            </div>
+            </form>
             <div class="cart">
                 <button type="button" class="cart-button" 
                 v-bind:disabled="numberOfItems === 0"

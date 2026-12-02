@@ -18,6 +18,8 @@ const myApp = createApp({
             sortBy: "subject",
             sortOrder: "asc",
 
+            search: "",
+
             customer: {
                 name: "",
                 phone: ""
@@ -107,16 +109,25 @@ const myApp = createApp({
                 return 0
         }
 
-            return this.lessons.slice().sort(compare)
+            return this.filteredLessons.slice().sort(compare)
     },
 
         canCheckout() {
             return /^[a-zA-Z]+$/ .test (this.customer.name)
              && /^[0-9]+$/ .test (this.customer.phone)
              && this.cart.length > 0
-        }
-        }
-    
+        },
+
+        filteredLessons() {
+            let search = this.search.toLowerCase()
+            return this.lessons.filter(lesson => {
+                return lesson.subject.toLowerCase().includes(search) ||
+                       lesson.location.toLowerCase().includes(search) ||
+                       String(lesson.price).includes(search) ||
+                          String(lesson.availability).includes(search)
+            });
+        },
+    }
 
    
 
