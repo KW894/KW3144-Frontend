@@ -76,7 +76,7 @@ const myApp = createApp({
                 cart: this.cart,
                 spaces: this.cart.length
             };
-            const url = "https://m01012141-backend.onrender.com/orders";
+            const url = "https://m01012141-backend.onrender.com/orders/";
             let response = await fetch(url, {
                 method: "POST",
                 headers: {
@@ -110,7 +110,7 @@ const myApp = createApp({
         async updateLesson(lesson) {
             let updateBody = {
                 availability: lesson.availability};
-                const url = "https://m01012141-backend.onrender.com/lessons" + lesson._id;
+                const url = "https://m01012141-backend.onrender.com/lessons/" + lesson._id;
                 const option ={
                     method: "PUT",
                     headers: {
@@ -128,7 +128,7 @@ const myApp = createApp({
             },
 
         async fetchData() {
-            const url = "https://m01012141-backend.onrender.com/lessons";
+            const url = "https://m01012141-backend.onrender.com/lessons/";
             let response = await (fetch(url));
             this.lessons = await response.json()
         }
@@ -175,7 +175,7 @@ const myApp = createApp({
     },
 
         canCheckout() {
-            return /^[a-zA-Z]+$/ .test (this.customer.name)
+            return /^[A-Za-z]+( [A-Za-z]+)*$/ .test (this.customer.name)
              && /^[0-9]+$/ .test (this.customer.phone)
              && this.cart.length > 0
         },
