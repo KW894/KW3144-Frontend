@@ -11,7 +11,7 @@ const myApp = createApp({
 
             displayCart: false,
 
-            lessons: lessonsArray,
+            lessons:[],
 
             cart:[],
 
@@ -69,14 +69,76 @@ const myApp = createApp({
             }
         },
 
-        submitOrder() {
+        async submitOrder() {
+            let orderData = {
+                name: this.customer.name,
+                phone: this.customer.phone,
+                cart: this.cart,
+                spaces: this.cart.length
+            };
+            const url = "https://m01012141-backend.onrender.com/orders";
+            let response = await fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(orderData)
+            });
+
+            if(!response.ok) {
+                alert("Order could not be saved. Please try again.")
+                return;
+            }
+                 for (let lesson of this.lessons) {
+                if (this.cartItemCount(lesson.id) > 0) {
+                    let updated = await this.updateLesson(lesson)
+
+                    if (!updated) {
+                        
+                        return;
+                    }
+                }}
+
+
             alert("Your lessons have been confirmed!")
             this.cart = []
             this.customer.name = ""
             this.customer.phone = ""
+
+        },
+
+        async updateLesson(lesson) {
+            let updateBody = {
+                availability: lesson.availability};
+                const url = "https://m01012141-backend.onrender.com/lessons" + lesson._id;
+                const option ={
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(updateBody)
+                };
+
+                let response = await fetch(url, option);
+                if(!response.ok) {
+                    alert("Lesson could not be updated. Please try again.")
+                    return false;
+                }
+                return true;
+            },
+
+        async fetchData() {
+            const url = "https://m01012141-backend.onrender.com/lessons";
+            let response = await (fetch(url));
+            this.lessons = await response.json()
         }
 
 },
+
+    created() {
+        this.fetchData()
+    },
+
     computed:{
 
         numberOfItems() {

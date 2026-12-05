@@ -112,7 +112,8 @@ class="about-section">
 
     <div class="lesson-cards" v-for="lesson in sortedLessons">
 
-        <img v-bind:src="lesson.image" v-bind:alt="lesson.alt">
+        <img v-bind:src=" 'https://m01012141-backend.onrender.com/' + lesson.image" 
+        v-bind:alt="lesson.alt">
         <h3> {{ lesson.subject }}</h3>
 
         <p>Location: {{ lesson.location }}</p> <p>Time: {{ lesson.time }}</p>
