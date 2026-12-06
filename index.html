@@ -25,7 +25,7 @@
         <!-- search and cart-->
          <div class="header-features">
 
-            <form class="search" v-on:submit.prevent="showSection('lessons')">
+            <form class="search" v-on:submit.prevent="searchLessons()">
                 <input type="text" id="search" placeholder="Search..."
                 v-model="search">
                 

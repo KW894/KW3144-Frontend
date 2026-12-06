@@ -23,7 +23,9 @@ const myApp = createApp({
             customer: {
                 name: "",
                 phone: ""
-            }
+            },
+
+            searchResults: null,
 
      
      }
@@ -131,13 +133,24 @@ const myApp = createApp({
             const url = "https://m01012141-backend.onrender.com/lessons/";
             let response = await (fetch(url));
             this.lessons = await response.json()
-        }
+        },
+
+        async searchLessons() {
+            const url = "https://m01012141-backend.onrender.com/search?q="
+            + encodeURIComponent(this.search);
+            let response = await fetch(url);
+            this.searchResults = await response.json();
+            this.showSection("lessons");
+
+    },
 
 },
 
     created() {
         this.fetchData()
     },
+
+
 
     computed:{
 
@@ -181,12 +194,11 @@ const myApp = createApp({
         },
 
         filteredLessons() {
-            let search = this.search.toLowerCase()
+            if (this.searchResults === null) {
+                return this.lessons;
+            }
             return this.lessons.filter(lesson => {
-                return lesson.subject.toLowerCase().includes(search) ||
-                       lesson.location.toLowerCase().includes(search) ||
-                       String(lesson.price).includes(search) ||
-                          String(lesson.availability).includes(search)
+                return this.searchResults.some(result => result.id === lesson.id);
             });
         },
     }
