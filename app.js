@@ -1,9 +1,9 @@
 console.log("Javascript is connected")
 
-const{createApp} = Vue
+const{createApp} = Vue      //creates vue application
 
 const myApp = createApp({
-    data() {
+    data() {                //stores reactive data used for website
         return {
             sitename: "4 O'Clock Club",
 
@@ -31,28 +31,30 @@ const myApp = createApp({
      }
 
  },
+
+ // functions to control website
     methods: {
-    showSection(section){
+    showSection(section){       // controls which section is displayed
         this.activeSection = section
         this.displayCart = false
     },
  
-    addToCart(lesson) {
+    addToCart(lesson) {         // adds lesson ids to cart and reduces availability
         this.cart.push(lesson.id)
         lesson.availability = lesson.availability - 1
     },
     
-    canAddToCart(lesson) {
+    canAddToCart(lesson) {      // checks if lesson is available to add to cart
         return lesson.availability > 0
 
     },
 
-    toggleCart() {
+    toggleCart() {          // switches between lessons and cart sections
         this.displayCart = !this.displayCart
         this.activeSection = "lessons"
     },
     
-    cartItemCount(id) {
+    cartItemCount(id) {         // loops through cart array to count matching lesson ids
         let count = 0
 
         for (let i = 0; i < this.cart.length; i++ ) {
@@ -63,7 +65,7 @@ const myApp = createApp({
         return count 
     },
 
-    removeFromCart(lesson) {
+    removeFromCart(lesson) {        // removes lesson id from cart and increases availability
             let index = this.cart.indexOf(lesson.id)
             if(index !== -1) {
                 this.cart.splice(index, 1)
@@ -71,7 +73,7 @@ const myApp = createApp({
             }
         },
 
-        async submitOrder() {
+        async submitOrder() {       // uses POST to save orders to database
             let orderData = {
                 name: this.customer.name,
                 phone: this.customer.phone,
@@ -109,7 +111,7 @@ const myApp = createApp({
 
         },
 
-        async updateLesson(lesson) {
+        async updateLesson(lesson) {    // uses PUT to update lesson availability in database
             let updateBody = {
                 availability: lesson.availability};
                 const url = "https://m01012141-backend.onrender.com/lessons/" + lesson._id;
@@ -129,13 +131,13 @@ const myApp = createApp({
                 return true;
             },
 
-        async fetchData() {
+        async fetchData() {         // uses GET to retrieve lessons from database
             const url = "https://m01012141-backend.onrender.com/lessons/";
             let response = await (fetch(url));
             this.lessons = await response.json()
         },
 
-        async searchLessons() {
+        async searchLessons() {         // sends search query to backend and retrieves matching lessons
             const url = "https://m01012141-backend.onrender.com/search?q="
             + encodeURIComponent(this.search);
             let response = await fetch(url);
@@ -154,11 +156,11 @@ const myApp = createApp({
 
     computed:{
 
-        numberOfItems() {
+        numberOfItems() {           //calculates number of items in cart
             return this.cart.length
         },
 
-        totalPrice() {
+        totalPrice() {          //calculates total price of selected lessons in cart
             let total = 0
             for(let i = 0; i < this.lessons.length; i ++) {
                 let lesson = this.lessons[i]
@@ -168,7 +170,7 @@ const myApp = createApp({
             return total
         },
 
-        sortedLessons() {
+        sortedLessons() {           // sorts lessons by selected attribute and order
             let sortBy = this.sortBy
             let sortOrder = this.sortOrder
 
@@ -187,13 +189,13 @@ const myApp = createApp({
             return this.filteredLessons.slice().sort(compare)
     },
 
-        canCheckout() {
+        canCheckout() {         // validates details using regular expressions
             return /^[A-Za-z]+( [A-Za-z]+)*$/ .test (this.customer.name)
              && /^[0-9]+$/ .test (this.customer.phone)
              && this.cart.length > 0
         },
 
-        filteredLessons() {
+        filteredLessons() {         //matches backend search results with existing lesson data
             if (this.searchResults === null) {
                 return this.lessons;
             }

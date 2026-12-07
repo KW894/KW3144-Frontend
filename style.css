@@ -339,8 +339,13 @@ body {
     cursor: not-allowed;
 }
 
-/* Footer */
-footer {
+/* Back button styling*/
+.back-button {
     background-color: #24583C;
     color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 15px;
 }
